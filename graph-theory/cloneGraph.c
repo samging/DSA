@@ -14,8 +14,8 @@ struct Node* dfs(struct Node *s, struct Node** visited) {
     int size = s->numNeighbors;
     
     emptyCopy->val=s->val;
-    emptyCopy->numNeighbors=s->numNeighbors;
-    emptyCopy->neighbors=malloc(sizeof(struct Node*) * s->numNeighbors);
+    emptyCopy->numNeighbors=size;
+    emptyCopy->neighbors=malloc(sizeof(struct Node*) * size);
     visited[s->val]=emptyCopy;
     
     for (int i = 0; i < size; i++) {

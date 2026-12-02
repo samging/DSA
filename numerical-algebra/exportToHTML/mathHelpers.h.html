@@ -1,0 +1,74 @@
+<html>
+<head>
+<title>mathHelpers.h</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #b3ae60;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #6aab73;}
+.s4 { color: #bcbec4;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+mathHelpers.h</font>
+</center></td></tr></table>
+<pre><span class="s0">#pragma </span><span class="s2">once</span>
+
+<span class="s0">#include </span><span class="s3">&lt;stdio.h&gt;</span>
+<span class="s0">#include </span><span class="s3">&lt;math.h&gt;</span>
+<span class="s0">#include </span><span class="s3">&lt;stdlib.h&gt;</span>
+<span class="s2">typedef struct </span><span class="s1">Matice </span><span class="s4">{</span>
+    <span class="s2">int</span><span class="s4">** </span><span class="s1">matice</span><span class="s4">;</span>
+    <span class="s2">int </span><span class="s1">dimenzeMatice</span><span class="s4">[</span><span class="s5">2</span><span class="s4">];</span>
+<span class="s4">};</span>
+
+<span class="s2">inline int </span><span class="s1">soucetDiagonaly</span><span class="s4">(</span><span class="s2">struct </span><span class="s1">Matice</span><span class="s4">* </span><span class="s1">matice</span><span class="s4">) {</span>
+    <span class="s2">int </span><span class="s1">row </span><span class="s4">= </span><span class="s1">matice</span><span class="s4">-&gt;</span><span class="s1">dimenzeMatice</span><span class="s4">[</span><span class="s5">0</span><span class="s4">];</span>
+    <span class="s2">int </span><span class="s1">celek </span><span class="s4">= </span><span class="s5">0</span><span class="s4">;</span>
+
+    <span class="s2">for </span><span class="s4">(</span><span class="s2">int </span><span class="s1">i </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">i </span><span class="s4">&lt; </span><span class="s1">row</span><span class="s4">; </span><span class="s1">i</span><span class="s4">++) {</span>
+        <span class="s1">celek </span><span class="s4">= </span><span class="s1">celek </span><span class="s4">+ </span><span class="s1">matice</span><span class="s4">-&gt;</span><span class="s1">matice</span><span class="s4">[</span><span class="s1">i</span><span class="s4">][</span><span class="s1">i</span><span class="s4">];</span>
+    <span class="s4">}</span>
+    <span class="s2">return </span><span class="s1">celek</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s2">inline struct </span><span class="s1">Matice</span><span class="s4">* </span><span class="s1">vytvorMatici</span><span class="s4">(</span><span class="s2">const int</span><span class="s4">* </span><span class="s1">prvky</span><span class="s4">, </span><span class="s2">const int</span><span class="s4">* </span><span class="s1">dimenzeMatice</span><span class="s4">) {</span>
+    <span class="s2">int </span><span class="s1">row </span><span class="s4">= *(</span><span class="s1">dimenzeMatice</span><span class="s4">);</span>
+    <span class="s2">int </span><span class="s1">col </span><span class="s4">= *(</span><span class="s1">dimenzeMatice </span><span class="s4">+ </span><span class="s5">1</span><span class="s4">);</span>
+
+    <span class="s2">struct </span><span class="s1">Matice sym</span><span class="s4">;</span>
+    <span class="s1">sym</span><span class="s4">.</span><span class="s1">matice </span><span class="s4">= (</span><span class="s2">int</span><span class="s4">**)</span><span class="s1">malloc</span><span class="s4">(</span><span class="s1">row </span><span class="s4">* </span><span class="s2">sizeof</span><span class="s4">(</span><span class="s2">int</span><span class="s4">*));</span>
+
+    <span class="s2">for </span><span class="s4">(</span><span class="s2">int </span><span class="s1">i </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">i </span><span class="s4">&lt; </span><span class="s1">row</span><span class="s4">; </span><span class="s1">i</span><span class="s4">++) {</span>
+        <span class="s1">sym</span><span class="s4">.</span><span class="s1">matice</span><span class="s4">[</span><span class="s1">i</span><span class="s4">] = </span><span class="s1">malloc</span><span class="s4">(</span><span class="s1">col </span><span class="s4">* </span><span class="s2">sizeof</span><span class="s4">(</span><span class="s2">int</span><span class="s4">));</span>
+        <span class="s2">for </span><span class="s4">(</span><span class="s2">int </span><span class="s1">j </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">j </span><span class="s4">&lt; </span><span class="s1">col</span><span class="s4">; </span><span class="s1">j</span><span class="s4">++) {</span>
+            <span class="s1">sym</span><span class="s4">.</span><span class="s1">matice</span><span class="s4">[</span><span class="s1">i</span><span class="s4">][</span><span class="s1">j</span><span class="s4">] = </span><span class="s1">prvky</span><span class="s4">[</span><span class="s1">i </span><span class="s4">* </span><span class="s1">col </span><span class="s4">+ </span><span class="s1">j</span><span class="s4">];</span>
+        <span class="s4">}</span>
+    <span class="s4">}</span>
+
+    <span class="s4">*(</span><span class="s1">sym</span><span class="s4">.</span><span class="s1">dimenzeMatice</span><span class="s4">) = </span><span class="s1">row</span><span class="s4">;</span>
+    <span class="s4">*(</span><span class="s1">sym</span><span class="s4">.</span><span class="s1">dimenzeMatice </span><span class="s4">+ </span><span class="s5">1</span><span class="s4">) = </span><span class="s1">col</span><span class="s4">;</span>
+
+    <span class="s2">return </span><span class="s4">&amp;</span><span class="s1">sym</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s2">inline void </span><span class="s1">tiskMatice</span><span class="s4">(</span><span class="s2">const int</span><span class="s4">** </span><span class="s1">matice</span><span class="s4">, </span><span class="s2">const int</span><span class="s4">* </span><span class="s1">dimenzeMatice</span><span class="s4">) {</span>
+
+<span class="s4">}</span>
+
+<span class="s2">inline void </span><span class="s1">konec</span><span class="s4">(</span><span class="s2">struct </span><span class="s1">Matice</span><span class="s4">* </span><span class="s1">matice</span><span class="s4">) {</span>
+    <span class="s2">if </span><span class="s4">(!</span><span class="s1">matice</span><span class="s4">) </span><span class="s2">return</span><span class="s4">;</span>
+    <span class="s2">int </span><span class="s1">row </span><span class="s4">= </span><span class="s1">matice</span><span class="s4">-&gt;</span><span class="s1">dimenzeMatice</span><span class="s4">[</span><span class="s5">0</span><span class="s4">];</span>
+
+    <span class="s2">for </span><span class="s4">(</span><span class="s2">int </span><span class="s1">i </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">i </span><span class="s4">&lt; </span><span class="s1">row</span><span class="s4">; </span><span class="s1">i</span><span class="s4">++) </span><span class="s1">free</span><span class="s4">(</span><span class="s1">matice</span><span class="s4">-&gt;</span><span class="s1">matice</span><span class="s4">[</span><span class="s1">i</span><span class="s4">]);</span>
+
+    <span class="s1">free</span><span class="s4">(</span><span class="s1">matice</span><span class="s4">-&gt;</span><span class="s1">matice</span><span class="s4">);</span>
+    <span class="s1">free</span><span class="s4">(</span><span class="s1">matice</span><span class="s4">);</span>
+<span class="s4">}</span></pre>
+</body>
+</html>
